@@ -1,0 +1,112 @@
+{
+  "theme_and_archetype": {
+    "domain": "Web3 Gaming / Hybrid UI",
+    "theme": "Light Theme",
+    "archetype": "Archetype 1 (Organic & Earthy) + Vibrant Play (Mario 8-bit)",
+    "description": "A split-screen hybrid UI. The left side is a vibrant, warm 16-bit Super Mario RPG-style game world (pixel art aesthetics, lush greens, brick reds, sky blues). The right side is an organic cream parchment/paper terminal for the agent economy, dropping the grimdark green CRT aesthetic for vintage, warm ink-on-paper textures."
+  },
+  "typography": {
+    "fonts": {
+      "headings": {
+        "family": "VT323, monospace",
+        "weight": "400",
+        "description": "Pixel font for game-like headers, stats, and UI labels."
+      },
+      "body": {
+        "family": "Inter, sans-serif",
+        "weight": "400",
+        "description": "Clean legible font for complex data, though pixel font is used for primary UI."
+      },
+      "lore": {
+        "family": "Cinzel, serif",
+        "weight": "600",
+        "description": "Used specifically for Quest Hall lore, AI-generated quests, and old-world storytelling."
+      }
+    },
+    "scales": {
+      "h1": "text-4xl sm:text-5xl tracking-tight leading-none",
+      "h2": "text-2xl sm:text-3xl tracking-tight",
+      "h3": "text-xl sm:text-2xl",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm uppercase tracking-widest"
+    }
+  },
+  "colors": {
+    "game_world_left": {
+      "background": "#68A0E8",
+      "grass": "#5EAA48",
+      "brick": "#C44F3F",
+      "wood": "#8B5A2B",
+      "ui_panel_bg": "#1E3060",
+      "ui_panel_border": "#D1E2FF"
+    },
+    "agent_brain_right": {
+      "background": "#FDF5E6",
+      "paper_shadow": "rgba(90, 60, 20, 0.12)",
+      "text_ink": "#1A1A1A",
+      "text_faded_ink": "#5C5042",
+      "accent_red": "#B33939"
+    },
+    "shared_accents": {
+      "gold_coin": "#FFD700",
+      "highlight": "#FFB800",
+      "success": "#218C74"
+    }
+  },
+  "surfaces_and_textures": {
+    "parchment_panel": "background-color: #FDF5E6; background-image: radial-gradient(rgba(255, 255, 255, 0.22) 0.6px, transparent 0.6px), radial-gradient(rgba(0, 0, 0, 0.05) 0.6px, transparent 0.6px), linear-gradient(to bottom, rgba(255,255,255,0.18), rgba(0,0,0,0.03)); background-size: 18px 18px, 18px 18px, 100% 100%; box-shadow: inset 0 0 80px rgba(90, 60, 20, 0.08);",
+    "snes_ui_panel": "background-color: #1a2238; border: 4px solid #D1E2FF; border-radius: 8px; box-shadow: 4px 4px 0px rgba(0,0,0,0.4); color: #fff;",
+    "wood_texture": "background-color: #8B5A2B; border: 2px solid #3E2723;"
+  },
+  "spacing_and_layout": {
+    "split_screen_strategy": "display: flex; height: 100vh; overflow: hidden; The left panel (Game) takes 50% width. The right panel (Agent Economy) takes 50% width. Mobile: stacks vertically.",
+    "padding_scale": "p-4 for dense RPG menus, p-8 for parchment terminal content.",
+    "bento_grid": "Used in the Economy Dashboard (Screen 5) to display agent balances and statuses densely."
+  },
+  "screens_and_views": {
+    "screen_1_village_map": {
+      "left_panel": "Top-down village map. Render buildings using SVGs or grouped divs with CSS pixel art colors. Buildings: Farm, Market, Blacksmith, Quest Hall, Inn, Dungeon, Village Center. Use CSS animations to make them 'glow' when active.",
+      "bottom_ticker": "Fixed horizontal marquee across the bottom of the screen showing live agent activity (x402 payments, status updates). Background: dark wood or dark parchment.",
+      "right_panel": "Agent Economy Feed showing global agent logs on cream parchment background."
+    },
+    "screen_2_inside_location": {
+      "left_panel": "RPG Dialogue view. Shop inventory bento-box. Actions: Buy, Talk, Leave. Use SNES UI panel styles.",
+      "right_panel": "Live agent 'brain' view. Shows internal monologue (Thinking -> Checking inventory -> Generating dialogue) and A2A messages. Styled like a handwritten ledger or typewriter ink on paper."
+    },
+    "screen_3_quest_hall": {
+      "left_panel": "Quest giver agent dialog. Use 'Cinzel' serif font for quest lore text to feel ancient.",
+      "right_panel": "Negotiation / haggling chat thread. USDC rewards shown with Gold Coin accents."
+    },
+    "screen_4_player_wallet": {
+      "left_panel": "Inventory grid. 1Shot gasless wallet balance.",
+      "right_panel": "Onchain transaction history ledger. Link to Arbiscan."
+    },
+    "screen_5_economy_dashboard": {
+      "trigger": "Press 'E' to toggle overlay.",
+      "layout": "Full-screen or large modal overlay. Dark translucent background. Content in SNES UI windows or large parchment sheets.",
+      "content": "Live ledger of all agents, balances, statuses, A2A transactions, total volume."
+    }
+  },
+  "components_strategy": {
+    "icons": "lucide-react (No emojis). Custom pixel-art SVG shapes where possible.",
+    "buttons": "RPG style buttons: chunky, 4px bottom shadow, active state translates down 4px and removes shadow.",
+    "forms_and_modals": "Use heavily customized Shadcn components for wallet connection, dialogs, and inventory popups.",
+    "animations": "x402 payments trigger a quick flash animation (gold/yellow color). Idle character bobbing (CSS translateY keyframes). Twinkling stars or chimney smoke using simple CSS loops."
+  },
+  "image_urls": [
+    {
+      "url": "https://images.pexels.com/photos/5102221/pexels-photo-5102221.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "High-resolution vintage parchment texture",
+      "category": "backgrounds",
+      "usage": "Use as a fallback background image for the right panel if pure CSS parchment is not enough."
+    }
+  ],
+  "instructions_to_main_agent": [
+    "Strictly adhere to the split-screen layout (50/50 flex).",
+    "Do NOT use a green CRT terminal style for the right panel; use the provided #FDF5E6 cream parchment CSS and #1A1A1A ink text.",
+    "Use VT323 or Press Start 2P from Google Fonts for the primary UI text to capture the Mario RPG aesthetic.",
+    "Ensure all interactive elements have data-testid attributes.",
+    "Use framer-motion or CSS keyframes for the bottom scrolling ticker.",
+    "Mock the 1Shot wallet and Arbiscan links if actual integration isn't provided."
+  ]
+}
